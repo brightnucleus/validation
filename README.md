@@ -23,6 +23,11 @@ The best way to use this package is through Composer:
 composer require brightnucleus/validation
 ```
 
+The proposed 0.2.0 release requires PHP 8.0 or later. On PHP 7.4, keep
+`brightnucleus/validation:^0.1`. The validation and exception interfaces
+are unchanged. Run `composer check` after installing development dependencies
+to exercise a concrete identifier and both exception contracts.
+
 ## Basic Usage
 
 > TODO
