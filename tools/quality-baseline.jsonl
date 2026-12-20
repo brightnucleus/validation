@@ -1,0 +1,5 @@
+["PHPCS","src/Exception/ValidationException.php","PSR12.Classes.OpeningBraceSpace.Found","ERROR","021fb596db81e6d0","Opening brace must not be followed by a blank line"]
+["PHPCS","src/Exception/ValidationException.php","PSR12.Files.FileHeader.SpacingAfterTagBlock","ERROR","fe5bcb54c56e0b9f","Header blocks must be separated by a single blank line"]
+["PHPCS","src/Validatable.php","PSR12.Classes.OpeningBraceSpace.Found","ERROR","021fb596db81e6d0","Opening brace must not be followed by a blank line"]
+["PHPCS","src/Validatable.php","PSR12.Files.FileHeader.SpacingAfterTagBlock","ERROR","fe5bcb54c56e0b9f","Header blocks must be separated by a single blank line"]
+["PHPStan","src/Validatable.php","throws.notThrowable","error","05bfa434f17de1f5","PHPDoc tag @throws with type BrightNucleus\\Validation\\Exception\\ValidationException is not subtype of Throwable"]
