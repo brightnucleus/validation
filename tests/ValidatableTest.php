@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace BrightNucleus\Validation\Tests;
 
-use BrightNucleus\Exception\DomainException;
 use BrightNucleus\Exception\ExceptionInterface;
+use BrightNucleus\Exception\ModuleExceptionTrait;
 use BrightNucleus\Validation\Exception\ValidationException;
 use BrightNucleus\Validation\Validatable;
 use PHPUnit\Framework\TestCase;
@@ -20,7 +20,9 @@ final class ValidatableTest extends TestCase
             public function validate($value): string
             {
                 if (!self::isValid($value)) {
-                    throw new class ('Missing identifier') extends DomainException implements ValidationException {
+                    // Only ValidationException should supply ExceptionInterface.
+                    throw new class ('Missing identifier') extends \DomainException implements ValidationException {
+                        use ModuleExceptionTrait;
                     };
                 }
 
@@ -40,16 +42,27 @@ final class ValidatableTest extends TestCase
         self::assertSame('0', $this->identifier->validate(' 0 '));
     }
 
-    public function testFailuresAreCatchableThroughBothContracts(): void
+    public function testBlankIdentifiersThrowAValidationException(): void
     {
         self::assertFalse($this->identifier::isValid(' '));
-        self::assertFalse($this->identifier::isValid(null));
         try {
             $this->identifier->validate(' ');
             self::fail('Expected validation to fail.');
         } catch (ValidationException $error) {
-            self::assertInstanceOf(ExceptionInterface::class, $error);
             self::assertSame('Missing identifier', $error->getMessage());
+        }
+    }
+
+    public function testFailuresExposeTheModuleThroughTheBaseExceptionInterface(): void
+    {
+        self::assertFalse($this->identifier::isValid(null));
+        try {
+            $this->identifier->validate(null);
+            self::fail('Expected validation to fail.');
+        } catch (ExceptionInterface $error) {
+            self::assertInstanceOf(ValidationException::class, $error);
+            $error->setModule('orders');
+            self::assertSame('orders', $error->getModule());
         }
     }
 }

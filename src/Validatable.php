@@ -33,7 +33,7 @@ interface Validatable
      * @param mixed $value Value to validate.
      *
      * @return mixed Validated value.
-     * @throws ValidationException If the value could not be validated.
+     * @throws ValidationException&\Throwable If the value could not be validated.
      */
     public function validate($value);
 
